@@ -1,0 +1,34 @@
+# CASMI26 Local Validation Kit (+ leakage warning)
+
+A small kit to run an **unmodified** public notebook from the Kaggle competition
+[Enveda CASMI 2026 – Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)
+end-to-end on molecules with known answers, and score it with MRR@25 — without spending a submission.
+
+Kaggle dataset: https://www.kaggle.com/datasets/mohammedhasanabdulla/enveda-plan13-valkit
+
+## How it works
+1. Add the kit as a notebook input and make the first cell:
+   ```python
+   exec(open(sorted(__import__('glob').glob('/kaggle/input/**/patch_m2.py', recursive=True))[0]).read())
+   ```
+2. The kit:
+   - builds a fake `test.parquet` from the 250 `enveda-np-examples` molecules, plus a matching `sample_submission.csv` and `truth.csv`;
+   - (mask 2) removes those molecules from `train.parquet`;
+   - redirects every read of the competition files (pyarrow, pandas, polars, `open`) to the replacements, also inside subprocesses (via `sitecustomize`);
+   - sets `KAGGLE_IS_COMPETITION_RERUN=1` so the pipeline runs its full test path.
+3. Run `score.py` on the produced `submission.csv` (needs RDKit): prints MRR@25, top-1, top-5, top-25 by InChIKey-14.
+
+`patch_m0.py` = same without masking train.
+
+## Warning: leakage
+On the 0.514 public pipeline this kit gave **MRR@25 = 0.887** (207/250 top-1), far above the ~0.51 public LB.
+The example molecules are still present in the external spectral libraries and priors the pipelines use
+(GNPS/MassBank, PubChem popularity, candidate tables), so masking `train.parquet` is not enough.
+Use the kit for crash tests and relative A/B checks only; for honest validation also remove the validation molecules from every external library.
+
+## Files
+- `patch_common.py` – the kit
+- `patch_m2.py`, `patch_m0.py` – one-line entry points
+- `score.py` – scorer
+
+License: Apache 2.0
