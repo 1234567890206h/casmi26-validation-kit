@@ -26,6 +26,14 @@ The example molecules are still present in the external spectral libraries and p
 (GNPS/MassBank, PubChem popularity, candidate tables), so masking `train.parquet` is not enough.
 Use the kit for crash tests and relative A/B checks only; for honest validation also remove the validation molecules from every external library.
 
+## Related discussions
+- [Your CV is lying to you: MRR 0.887 locally vs 0.514 on the LB](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/765703)
+- [Lost 26 hours to "Committing…" and "Queued": 4 fixes](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/766361)
+- [Your top-2 public scores may be the same bet twice](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/767602)
+- Full experiment log: [CASMI26 log: what moved the LB and what did not](https://www.kaggle.com/code/mohammedhasanabdulla/casmi26-log-what-moved-the-lb-and-what-did-not)
+
+_Last updated: 13 Dec 2026. Final private result will be added after the competition ends._
+
 ## Files
 - `patch_common.py` – the kit
 - `patch_m2.py`, `patch_m0.py` – one-line entry points
