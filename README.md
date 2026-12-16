@@ -26,6 +26,13 @@ The example molecules are still present in the external spectral libraries and p
 (GNPS/MassBank, PubChem popularity, candidate tables), so masking `train.parquet` is not enough.
 Use the kit for crash tests and relative A/B checks only; for honest validation also remove the validation molecules from every external library.
 
+## Final result (16 Dec 2026)
+
+- Preliminary private LB: **2374th, private MRR 0.366** (public 0.514).
+- Across our 16 non-baseline submissions the public range was +0.052 but the private range only +0.016 (private ≈ 0.27 × public).
+- Lesson confirmed: the kit's 0.887 local score was inflated by leakage; use it for crash tests and coarse A/B only.
+- Full solution writeup: [Public LB was a 4x magnifying glass: 17 submissions, public vs private](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/public-lb-was-a-4x-magnifying-glass-17-submission)
+
 ## Related discussions
 - [Your CV is lying to you: MRR 0.887 locally vs 0.514 on the LB](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/765703)
 - [Lost 26 hours to "Committing…" and "Queued": 4 fixes](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/766361)
